@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lebanon BDA Register | Firebrand Project</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0e1a;color:#e0e6f0;font-family:'Segoe UI',sans-serif;min-height:100vh}
+.header{background:linear-gradient(135deg,#1a0a2e,#0d1b3e);border-bottom:2px solid #c41e3a;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.header-left h1{font-size:1.4rem;color:#ff4d6d;font-weight:700;letter-spacing:1px}
+.header-left p{font-size:.75rem;color:#8899bb;margin-top:2px}
+.live-badge{background:#c41e3a;color:#fff;padding:4px 10px;border-radius:12px;font-size:.7rem;font-weight:700;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.stats-bar{display:flex;gap:16px;padding:14px 24px;background:#0d1525;border-bottom:1px solid #1e2d4a;flex-wrap:wrap}
+.stat{text-align:center;flex:1;min-width:100px}
+.stat-num{font-size:1.6rem;font-weight:700;color:#ff4d6d}
+.stat-label{font-size:.65rem;color:#8899bb;text-transform:uppercase;letter-spacing:.5px}
+.nav-tabs{display:flex;gap:4px;padding:12px 24px;background:#0a0e1a;border-bottom:1px solid #1e2d4a;flex-wrap:wrap}
+.tab-btn{background:#0d1525;color:#8899bb;border:1px solid #1e2d4a;padding:6px 16px;border-radius:6px;cursor:pointer;font-size:.8rem;transition:all .2s}
+.tab-btn.active,.tab-btn:hover{background:#c41e3a;color:#fff;border-color:#c41e3a}
+.container{padding:20px 24px;max-width:1400px;margin:0 auto}
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid #1e2d4a}
+.section-header h2{font-size:1.1rem;color:#ff8fab}
+.op-banner{background:linear-gradient(90deg,#3a0020,#1a0010);border:1px solid #c41e3a;border-left:4px solid #ff4d6d;border-radius:8px;padding:16px;margin-bottom:20px}
+.op-banner h3{color:#ff4d6d;font-size:1rem;margin-bottom:6px}
+.op-banner p{font-size:.8rem;color:#cc9;line-height:1.5}
+.op-stats{display:flex;gap:20px;margin-top:10px;flex-wrap:wrap}
+.op-stat{font-size:.8rem;color:#8899bb}
+.op-stat span{color:#fff;font-weight:600}
+.strike-card{background:#0d1525;border:1px solid #1e2d4a;border-radius:10px;margin-bottom:12px;overflow:hidden;transition:border-color .2s}
+.strike-card:hover{border-color:#c41e3a}
+.card-header{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;justify-content:space-between}
+.card-header-left{display:flex;align-items:center;gap:10px}
+.card-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.card-title{font-size:.9rem;font-weight:600;color:#e0e6f0}
+.card-sub{font-size:.72rem;color:#8899bb;margin-top:2px}
+.badge{padding:2px 8px;border-radius:10px;font-size:.65rem;font-weight:700;letter-spacing:.3px}
+.conf{background:#0d3320;color:#4ade80;border:1px solid #4ade80}
+.likely{background:#2a1f00;color:#fbbf24;border:1px solid #fbbf24}
+.claimed{background:#1a1040;color:#a78bfa;border:1px solid #a78bfa}
+.unconf{background:#1a1a1a;color:#9ca3af;border:1px solid #555}
+.severity-high{border-left:4px solid #dc2626}
+.severity-medium{border-left:4px solid #f59e0b}
+.severity-low{border-left:4px solid #10b981}
+.severity-critical{border-left:4px solid #ff0000;box-shadow:0 0 8px rgba(255,0,0,.2)}
+.card-body{padding:0 16px 14px;display:none}
+.card-body.open{display:block}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
+.info-item{background:#0a0e1a;border-radius:6px;padding:8px 10px}
+.info-label{font-size:.65rem;color:#8899bb;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.info-val{font-size:.82rem;color:#e0e6f0}
+.damage-list{margin:10px 0}
+.damage-item{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px solid #1e2d4a;font-size:.8rem}
+.damage-item:last-child{border-bottom:none}
+.di-icon{color:#ff4d6d;flex-shrink:0;margin-top:1px}
+.sources{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.source-tag{background:#0a0e1a;border:1px solid #1e2d4a;border-radius:12px;padding:2px 10px;font-size:.65rem;color:#8899bb}
+.source-tag a{color:#60a5fa;text-decoration:none}
+.source-tag a:hover{text-decoration:underline}
+.sat-link{display:inline-flex;align-items:center;gap:4px;background:#0a2040;border:1px solid #1e5090;border-radius:6px;padding:4px 10px;font-size:.72rem;color:#60a5fa;text-decoration:none;margin-top:8px;margin-right:6px}
+.sat-link:hover{background:#0d3060}
+.timeline{padding:8px 0}
+.tl-item{display:flex;gap:10px;margin-bottom:8px;font-size:.78rem}
+.tl-time{color:#fbbf24;min-width:80px;font-weight:600}
+.tl-text{color:#c0cce0}
+.forces-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+@media(max-width:700px){.forces-grid{grid-template-columns:1fr}}
+.force-card{background:#0d1525;border:1px solid #1e2d4a;border-radius:10px;padding:14px}
+.force-card h3{font-size:.9rem;color:#ff8fab;margin-bottom:10px;border-bottom:1px solid #1e2d4a;padding-bottom:6px}
+.force-item{font-size:.78rem;padding:5px 0;border-bottom:1px solid #0a0e1a;display:flex;gap:8px}
+.force-item:last-child{border-bottom:none}
+.force-icon{flex-shrink:0}
+.filter-bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.filter-btn{background:#0d1525;color:#8899bb;border:1px solid #1e2d4a;padding:4px 12px;border-radius:12px;cursor:pointer;font-size:.75rem}
+.filter-btn.active,.filter-btn:hover{background:#1e2d4a;color:#fff}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.map-frame{width:100%;height:500px;border-radius:10px;border:1px solid #1e2d4a;margin-bottom:16px}
+.geoconfirmed-embed{background:#0d1525;border:1px solid #1e2d4a;border-radius:10px;padding:20px;text-align:center;margin-bottom:16px}
+.geoconfirmed-embed a{color:#60a5fa;font-size:.9rem}
+.intel-note{background:#0d1525;border:1px solid #fbbf24;border-left:4px solid #fbbf24;border-radius:6px;padding:12px;margin-bottom:12px;font-size:.8rem;color:#cc9}
+.intel-note strong{color:#fbbf24}
+.update-time{font-size:.7rem;color:#8899bb;text-align:right;margin-bottom:12px}
+.region-header{background:#1a0a2e;border:1px solid #3a1a5a;border-radius:8px;padding:10px 14px;margin:16px 0 10px;display:flex;align-items:center;gap:8px}
+.region-header h3{font-size:.9rem;color:#c084fc}
+.hezbollah-banner{background:linear-gradient(90deg,#1a2000,#0e1500);border:1px solid #4d6600;border-left:4px solid #84cc16;border-radius:8px;padding:14px;margin-bottom:16px}
+.hezbollah-banner h3{color:#84cc16;font-size:.9rem;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="header">
+<div class="header-left">
+<h1>&#x1F1F1;&#x1F1E7; LEBANON BDA REGISTER</h1>
+<p>Battle Damage Assessment | 2026 Lebanon War | Operation Eternal Darkness & Beyond | Firebrand Project</p>
+</div>
+<span class="live-badge">&#x1F534; LIVE TRACKING</span>
+</div>
+<div class="stats-bar">
+<div class="stat"><div class="stat-num">1,784+</div><div class="stat-label">KIA (Lebanon)</div></div>
+<div class="stat"><div class="stat-num">5,977+</div><div class="stat-label">Wounded</div></div>
+<div class="stat"><div class="stat-num">1,840+</div><div class="stat-label">Israeli Strikes</div></div>
+<div class="stat"><div class="stat-num">1.2M+</div><div class="stat-label">Displaced</div></div>
+<div class="stat"><div class="stat-num">5</div><div class="stat-label">IDF Divisions</div></div>
+<div class="stat"><div class="stat-num">~95K</div><div class="stat-label">Hezbollah Fighters</div></div>
+<div class="stat"><div class="stat-num">APR 8</div><div class="stat-label">Op Eternal Darkness</div></div>
+</div>
+<div class="nav-tabs">
+<button class="tab-btn active" onclick="showTab('overview')">&#x1F4CA; Overview</button>
+<button class="tab-btn" onclick="showTab('strikes')">&#x1F4A5; Strike Log</button>
+<button class="tab-btn" onclick="showTab('forces')">&#x1F396; Forces</button>
+<button class="tab-btn" onclick="showTab('map')">&#x1F5FA; Satellite Map</button>
+<button class="tab-btn" onclick="showTab('social')">&#x1F4F1; X / Telegram</button>
+<button class="tab-btn" onclick="showTab('intel')">&#x1F9E0; Intel Notes</button>
+</div>
+</div>
+<div class="container">
+<!-- OVERVIEW TAB -->
+<div id="overview" class="tab-content active">
+<div class="update-time">Last Updated: Apr 8, 2026 | War Day: 38 | Sources: GeoConfirmed, Soar Atlas, Reuters, AP, ISW, ACLED, FDD, LWJ</div>
+<div class="op-banner">
+<h3>&#x26A1; OPERATION ETERNAL DARKNESS - April 8, 2026</h3>
+<p>Israel's largest aerial assault since the war began. 50 IDF fighter jets dropped ~160 bombs on 100+ Hezbollah targets in just 10 minutes. Struck central Beirut, Bekaa Valley, and southern Lebanon. Coincided with US-Iran ceasefire announcement - Israel declared the truce did not cover its Lebanon operations.</p>
+<div class="op-stats">
+<div class="op-stat">Aircraft: <span>50 IAF jets</span></div>
+<div class="op-stat">Munitions: <span>~160 bombs</span></div>
+<div class="op-stat">Targets: <span>100+ sites</span></div>
+<div class="op-stat">Duration: <span>10 min saturation, 4+ hrs ongoing</span></div>
+<div class="op-stat">KIA (Apr 8): <span>254+</span></div>
+<div class="op-stat">Wounded (Apr 8): <span>700+</span></div>
+</div>
+</div>
+<div class="intel-note">
+<strong>&#x26A0; ANALYST NOTE (Apr 8):</strong> The timing of Op Eternal Darkness - launched hours after US-Iran ceasefire - suggests Israel used the diplomatic window to maximize strike scope before any international pressure. Netanyahu publicly stated Lebanon operations are separate from Iran deal. Hezbollah paused rocket fire per ceasefire terms despite continued IDF ground ops. The 98th Division was deployed to southern Lebanon on Apr 7, just 24hrs before the mass strike - consistent with pre-planned kinetic preparation.
+</div>
+<div class="section-header"><h2>&#x1F4CC; War Timeline - March 2 to April 8, 2026</h2></div>
+<div class="strike-card">
+<div class="card-header" onclick="toggleCard(this)">
+<div class="card-header-left">
+<div class="card-icon" style="background:#1a0a2e">&#x1F4C5;</div>
+<div><div class="card-title">War Begins - March 2, 2026</div><div class="card-sub">Hezbollah resumes rocket fire | Israel launches mass airstrikes across Lebanon</div></div>
+</div><span class="badge conf">CONFIRMED</span></div>
+<div class="card-body">
+<div class="timeline">
+<div class="tl-item"><div class="tl-time">Mar 2</div><div class="tl-text">Hezbollah fires first rockets/drones since Nov 2024 ceasefire, in response to reported assassination of IRGC commander. Targets Israeli bases including Ramat David Airbase, Meron monitoring base, Camp Yitzhak.</div></div>
+<div class="tl-item"><div class="tl-time">Mar 2</div><div class="tl-text">Israel launches mass airstrikes across Lebanon. Strikes Dahiyeh (Beirut southern suburbs), southern Lebanon, Bekaa Valley. Targets Al-Manar TV headquarters in Beirut.</div></div>
+<div class="tl-item"><div class="tl-time">Mar 3</div><div class="tl-text">IDF ordered to seize positions inside Lebanon. White phosphorus strike on Yohmor. Israeli forces described as seizing "strategic areas" in south Lebanon.</div></div>
+<div class="tl-item"><div class="tl-time">Mar 8</div><div class="tl-text">IDF strikes Ramada Hotel, central Beirut - kills 4-5 senior IRGC Quds Force Lebanon Corps commanders. Netanyahu: "Whoever lays down arms will save their life."</div></div>
+<div class="tl-item"><div class="tl-time">Mar 9</div><div class="tl-text">IDF eliminates Nasr Unit Commander Hassan Salameh overnight. 700,000+ displaced in Lebanon. 400 killed since Mar 2.</div></div>
+<div class="tl-item"><div class="tl-time">Mar 16</div><div class="tl-text">IDF announces "targeted ground operations" in southern Lebanon - 91st Division begins advance. Forward defense zone objective declared. 850+ killed, 8.5 lakh displaced.</div></div>
+<div class="tl-item"><div class="tl-time">Mar 17</div><div class="tl-text">Second IDF division deployed. Israel Katz compares op to Gaza war, suggests indefinite occupation possible.</div></div>
+<div class="tl-item"><div class="tl-time">Mar 24</div><div class="tl-text">Defense Minister announces demolition of Lebanese border settlements, full occupation to Litani River. IDF captures two elite Hezbollah operatives from Bekaa Valley.</div></div>
+<div class="tl-item"><div class="tl-time">Mar 29</div><div class="tl-text">Netanyahu orders expansion of security buffer zone in southern Lebanon beyond Litani River.</div></div>
+<div class="tl-item"><div class="tl-time">Apr 5</div><div class="tl-text">Israeli strike on Jnah neighborhood Beirut near Rafik Hariri Hospital. 5 killed including 15-yr-old girl. MSF condemns. 39 wounded. Additional strikes in southern Lebanon kill family of 6 in Kfar Hatta.</div></div>
+<div class="tl-item"><div class="tl-time">Apr 6</div><div class="tl-text">Strike on Dahiyeh southern suburbs. Deadly strikes in south and east Lebanon. Israel warns targeting Lebanon-Syria border crossing, forces closure.</div></div>
+<div class="tl-item"><div class="tl-time">Apr 7</div><div class="tl-text">IDF deploys 98th Division to southern Lebanon. Now 5 divisions in theater (36th, 91st, 98th, 146th, 162nd). 1,497+ KIA total. 1.2M+ displaced.</div></div>
+<div class="tl-item"><div class="tl-time">Apr 8</div><div class="tl-text">OPERATION ETERNAL DARKNESS. 50 jets, 160 bombs, 100 targets in 10 minutes. Central Beirut (Corniche al-Mazraa), Sidon, Tyre, Bekaa Valley hit. 254+ KIA, 700+ wounded. Hospitals flooded. Hezbollah HQ, intelligence centers, Radwan Force sites, aerial/naval units targeted per IDF.</div></div>
+</div>
+<div class="sources">
+<span class="source-tag"><a href="https://en.wikipedia.org/wiki/2026_Lebanon_war" target="_blank">Wikipedia - 2026 Lebanon War</a></span>
+<span class="source-tag"><a href="https://www.aljazeera.com" target="_blank">Al Jazeera</a></span>
+<span class="source-tag"><a href="https://geoconfirmed.org/israel" target="_blank">GeoConfirmed</a></span>
+<span class="source-tag"><a href="https://www.longwarjournal.org" target="_blank">Long War Journal</a></span>
+</div>
+</div>
+</div>
+</div>
+<!-- STRIKE LOG TAB -->
+<div id="strikes" class="tab-content">
+<div class="section-header"><h2>&#x1F4A5; Strike Damage Register</h2></div>
+<div class="filter-bar">
+<button class="filter-btn active" onclick="filterStrikes('all')">All</button>
+<button class="filter-btn" onclick="filterStrikes('critical')">Critical</button>
+<button class="filter-btn" onclick="filterStrikes('high')">High</button>
+<button class="filter-btn" onclick="filterStrikes('medium')">Medium</button>
+<button class="filter-btn" onclick="filterStrikes('beirut')">Beirut</button>
+<button class="filter-btn" onclick="filterStrikes('south')">South Lebanon</button>
+<button class="filter-btn" onclick="filterStrikes('bekaa')">Bekaa Valley</button>
+</div>
+<div class="region-header"><h3>&#x1F3D9; BEIRUT</h3></div>
+
+<div class="strike-card severity-critical" data-severity="critical" data-region="beirut">
+<div class="card-header" onclick="toggleCard(this)">
+<div class="card-header-left">
+<div class="card-icon" style="background:#3a0020">&#x1F4A5;</div>
+<div><div class="card-title">Corniche al-Mazraa - Central Beirut</div><div class="card-sub">Apr 8, 2026 | Operation Eternal Darkness | Multiple residential buildings</div></div>
+</div><span class="badge conf">CONFIRMED</span></div>
+<div class="card-body">
+<div class="info-grid">
+<div class="info-item"><div class="info-label">Coordinates</div><div class="info-val">33.878N, 35.502E (approx)</div></div>
+<div class="info-item"><div class="info-label">Strike Type</div><div class="info-val">Air Strike - IAF Fighter Jets</div></div>
+<div class="info-item"><div class="info-label">Casualties</div><div class="info-val">50+ killed at intersection, 100+ wounded</div></div>
+<div class="info-item"><div class="info-label">IDF Stated Target</div><div class="info-val">Hezbollah command center</div></div>
+</div>
+<div class="damage-list">
+<div class="damage-item"><span class="di-icon">&#x2716;</span>Charred bodies found at major intersection (AP confirmed)</div>
+<div class="damage-item"><span class="di-icon">&#x2716;</span>Multiple residential and commercial buildings destroyed</div>
+<div class="damage-item"><span class="di-icon">&#x2716;</span>No prior warning issued for central Beirut area</div>
+<div class="damage-item"><span class="di-icon">&#x2716;</span>Surveillance footage captured moment of impact - panic in densely populated neighborhood</div>
+</div>
+<a class="sat-link" href="https://geoconfirmed.org/israel" target="_blank">&#x1F6F0; GeoConfirmed</a>
+<a class="sat-link" href="https://soaratlas.com/discover?basemap=Google+Satellite&bundle=lebanon" target="_blank">&#x1F6F0; Soar Atlas</a>
+<div class="sources">
+<span class="source-tag"><a href="https://en.wikipedia.org/wiki/April_8,_2026,_Lebanon_attacks" target="_blank">Wikipedia - Apr 8 Attacks</a></span>
+<span class="source-tag">AP Journalists - On-scene reporting</span>
+<span class="source-tag">Instagram/Surveillance footage</span>
+</div>
+</div>
+</div>
+
+<div class="strike-card severity-critical" data-severity="critical" data-region="beirut">
+<div class="card-header" onclick="toggleCard(this)">
+<div class="card-header-left">
+<div class="card-icon" style="background:#3a0020">&#x1F4A5;</div>
+<div><div class="card-title">Beirut Corniche / Coastal Strip</div><div class="card-sub">Apr 8, 2026 | Near Beirut's famous waterfront promenade</div></div>
+</div><span class="badge conf">CONFIRMED</span></div>
+<div class="card-body">
+<div class="info-grid">
+<div class="info-item"><div class="info-label">Coordinates</div><div class="info-val">33.895N, 35.485E (approx)</div></div>
+<div class="info-item"><div class="info-label">Strike Type</div><div class="info-val">Air Strike</div></div>
+<div class="info-item"><div class="info-label">Casualties</div><div class="info-val">Multiple (exact toll under debris)</div></div>
+<div class="info-item"><div class="info-label">Assessment</div><div class="info-val">First strike near Corniche in current conflict</div></div>
+</div>
+<div class="damage-list">
+<div class="damage-item"><span class="di-icon">&#x2716;</span>Strike near Beirut's renowned Corniche waterfront</div>
+<div class="damage-item"><span class="di-icon">&#x2716;</span>Part of 5+ neighborhood coordinated assault on central Beirut</div>
+</div>
+<div class="sources"><span class="source-tag"><a href="https://www.abc.net.au/news/2026-04-08/hundreds-feared-dead-israeli-strikes-lebanon/106544376" target="_blank">ABC News</a></span></div>
+</div>
+</div>
+
+<div class="strike-card severity-critical" data-severity="critical" data-region="beirut">
+<div class="card-header" onclick="toggleCard(this)">
+<div class="card-header-left">
+<div class="card-icon" style="background:#3a0020">&#x1F4A5;</div>
+<div><div class="card-title">Jnah Neighborhood - Near Rafik Hariri Hospital</div><div class="card-sub">Apr 5, 2026 | ~100m from largest public hospital in Lebanon</div></div>
+</div><span class="badge conf">CONFIRMED</span></div>
+<div class="card-body">
+<div class="info-grid">
+<div class="info-item"><div class="info-label">Coordinates</div><div class="info-val">33.854N, 35.481E (approx)</div></div>
+<div class="info-item"><div class="info-label">Strike Type</div><div class="info-val">Air Strike</div></div>
+<div class="info-item"><div class="info-label">Casualties</div><div class="info-val">5 killed (incl 15yo girl, 2 Sudanese nationals), 39 wounded</div></div>
+<div class="info-item"><div class="info-label">Proximity</div><div class="info-val">~100m / 330ft from Rafik Hariri Public Hospital</div></div>
+</div>
+<div class="damage-list">
+<div class="damage-item"><span class="di-icon">&#x2716;</span>Strike in densely populated residential area without warning</div>
+<div class="damage-item"><span class="di-icon">&#x2716;</span>MSF condemned attack - severe trauma injuries (head, chest, abdomen, shrapnel)</div>
+<div class="damage-item"><span class="di-icon">&#x2716;</span>Hospital surge capacity overwhelmed - casualties on shoulders</div>
+</div>
+<div class="sources">
+<span class="source-tag"><a href="https://reliefweb.int/report/lebanon/lebanon-israeli-strike-residential-area-beirut-causes-mass-casualty-incident" target="_blank">ReliefWeb / MSF</a></span>
+<span class="source-tag">Lebanese Health Ministry</span>
+</div>
+</div>
+</div>
+
+<div class="strike-card severity-high" data-severity="high" data-region="beirut">
+<div class="card-header" onclick="toggleCard(this)">
+<div class="card-header-left">
+<div class="card-icon" style="background:#2a0010">&#x1F4A5;</div>
+<div><div class="card-title">Dahiyeh / Southern Suburbs - Hezbollah Stronghold</div><div class="card-sub">Multiple strikes Mar 2 - Apr 8 | Repeated targeting of emptied district</div></div>
+</div><span class="badge conf">CONFIRMED</span></div>
+<div class="card-body">
+<div class="info-grid">
+<div class="info-item"><div class="info-label">Coordinates</div><div class="info-val">33.840N, 35.530E (area)</div></div>
+<div class="info-item"><div class="info-label">Strike Type</div><div class="info-val">Repeated Air/Drone Strikes</div></div>
+<div class="info-item"><div class="info-label">IDF Target</div><div class="info-val">Hezbollah command infrastructure, weapons storage, PGM facility</div></div>
+<div class="info-item"><div class="info-label">Status</div><div class="info-val">Largely evacuated - repeated Israeli warnings</div></div>
+</div>
+<div class="damage-list">
+<div class="damage-item"><span class="di-icon">&#x2716;</span>Apr 5-6: Strikes on southern suburbs, plume visible across skyline</div>
+<div class="damage-item"><span class="di-icon">&#x2716;</span>Al-Manar TV headquarters struck (Mar 3)</div>
+<div class="damage-item"><span class="di-icon">&#x2716;</span>PGM storage facility targeted (multiple dates)</div>
+<div class="damage-item"><span class="di-icon">&#x2716;</span>District largely emptied of residents after warnings</div>
+</div>
+<div class="sources">
+<span class="source-tag"><a href="https://english.aawsat.com" target="_blank">Asharq Al-Awsat</a></span>
+<span class="source-tag">NNA Lebanon</span>
+<span class="source-tag">IDF Spokesperson</span>
+</div>
+</div>
+</div>
+
+<div class="strike-card severity-high" data-severity="high" data-region="beirut">
+<div class="card-header" onclick="toggleCard(this)">
+<div class="card-header-left">
+<div class="card-icon" style="background:#2a0010">&#x1F4A5;</div>
+<div><div class="card-title">Ramada Hotel - Central Beirut</div><div class="card-sub">Mar 8, 2026 | IRGC Quds Force commanders eliminated</div></div>
+</div><span class="badge conf">CONFIRMED</span></div>
+<div class="card-body">
+<div class="info-grid">
+<div class="info-item"><div class="info-label">Coordinates</div><div class="info-val">33.89N, 35.50E (approx)</div></div>
+<div class="info-item"><div class="info-label">Strike Type</div><div class="info-val">Precision Air Strike</div></div>
+<div class="info-item"><div class="info-label">Casualties</div><div class="info-val">4-5 KIA - All senior IRGC Quds Force Lebanon Corps commanders</div></div>
+<div class="info-item"><div class="info-label">Assessment</div><div class="info-val">High-value targeted kill - decapitation strike on Iranian advisors</div></div>
+</div>
+<div class="damage-list">
+<div class="damage-item"><span class="di-icon">&#x2716;</span>Hotel building struck with precision munitions</div>
+<div class="damage-item"><span class="di-icon">&#x2716;</span>5 senior commanders of Iran's Quds Force Lebanon Corps killed</div>
+<div class="damage-item"><span class="di-icon">&#x2716;</span>Commanders reportedly planning terror attacks on Israel</div>
+</div>
+<div class="sources"><span class="source-tag"><a href="https://en.wikipedia.org/wiki/2026_Lebanon_war" target="_blank">Wikipedia</a></span><span class="source-tag">IDF Statement</span></div>
+</div>
+</div>
+
+<div class="region-header"><h3>&#x1F30D; SOUTHERN LEBANON</h3></div>
+
+<div class="strike-card severity-high" data-severity="high" data-region="south">
+<div class="card-header" onclick="toggleCard(this)">
+<div class="card-header-left">
+<div class="card-icon" style="background:#1a2000">&#x1F4A5;</div>
+<div><div class="card-title">IDF Ground Operations - South of Litani River</div><div class="card-sub">Mar 16 - ongoing | 5 IDF Divisions deployed | Multiple towns destroyed</div></div>
+</div><span class="badge conf">CONFIRMED</span></div>
+<div class="card-body">
+<div class="info-grid">
+<div class="info-item"><div class="info-label">Area</div><div class="info-val">All territory south of Litani River (~1,000 sq km)</div></div>
+<div class="info-item"><div class="info-label">Forces</div><div class="info-val">36th, 91st, 98th, 146th, 162nd Divisions</div></div>
+<div class="info-item"><div class="info-label">Method</div><div class="info-val">Airstrikes, artillery, ground raids, demolitions, detonations</div></div>
+<div class="info-item"><div class="info-label">Objective</div><div class="info-val">Destroy Hezbollah infrastructure, push forces north of Litani</div></div>
+</div>
+<div class="damage-list">
+<div class="damage-item"><span class="di-icon">&#x2716;</span>Main Litani River bridges destroyed to cut off south</div>
+<div class="damage-item"><span class="di-icon">&#x2716;</span>Border settlements ordered demolished (Mar 24)</div>
+<div class="damage-item"><span class="di-icon">&#x2716;</span>Excavation equipment, mobile homes, prefab structures targeted</div>
+<div class="damage-item"><span class="di-icon">&#x2716;</span>Islamic Health Committee center in Naqoura struck</div>
+<div class="damage-item"><span class="di-icon">&#x2716;</span>Ongoing 3-corridor advance: Western (Ras al-Naqoura), Middle (Aita ech Chaab), Eastern (Khiyam)</div>
+<div class="damage-item"><span class="di-icon">&#x2716;</span>IDF soldiers spotted 150m inside Lebanon near Shebaa Farms (CIR geolocated Mar 3)</div>
+</div>
+<a class="sat-link" href="https://geoconfirmed.org/israel" target="_blank">&#x1F6F0; GeoConfirmed</a>
+<a class="sat-link" href="https://www.info-res.org/articles/escalating-israeli-military-activity-in-lebanon/" target="_blank">&#x1F6F0; CIR Verified Map</a>
+<div class="sources">
+<span class="source-tag"><a href="https://acleddata.com" target="_blank">ACLED</a></span>
+<span class="source-tag"><a href="https://www.longwarjournal.org" target="_blank">LWJ</a></span>
+<span class="source-tag">CIR / Info-Res.org</span>
+<span class="source-tag">UNIFIL reports</span>
+</div>
+</div>
+</div>
+
+<div class="strike-card severity-high" data-severity="high" data-region="south">
+<div class="card-header" onclick="toggleCard(this)">
+<div class="card-header-left">
+<div class="card-icon" style="background:#1a2000">&#x1F4A5;</div>
+<div><div class="card-title">Kfar Hatta - Southern Lebanon</div><div class="card-sub">Apr 5, 2026 | Family of 6 killed including 4-year-old girl</div></div>
+</div><span class="badge conf">CONFIRMED</span></div>
+<div class="card-body">
+<div class="info-grid">
+<div class="info-item"><div class="info-label">Casualties</div><div class="info-val">7 KIA including family of 6 with 4-year-old child</div></div>
+<div class="info-item"><div class="info-label">Strike Type</div><div class="info-val">Airstrike</div></div>
+</div>
+<div class="sources"><span class="source-tag">Lebanese Health Ministry</span><span class="source-tag"><a href="https://www.aljazeera.com" target="_blank">Al Jazeera</a></span></div>
+</div>
+</div>
+
+<div class="strike-card severity-medium" data-severity="medium" data-region="south">
+<div class="card-header" onclick="toggleCard(this)">
+<div class="card-header-left">
+<div class="card-icon" style="background:#0a2000">&#x1F4A5;</div>
+<div><div class="card-title">Yohmor - White Phosphorus Strike</div><div class="card-sub">Mar 3, 2026 | Incendiary weapons used on residential area</div></div>
+</div><span class="badge conf">CONFIRMED</span></div>
+<div class="card-body">
+<div class="damage-list">
+<div class="damage-item"><span class="di-icon">&#x2716;</span>White phosphorus used - illegal under international law</div>
+<div class="damage-item"><span class="di-icon">&#x2716;</span>Several homes caught fire</div>
+</div>
+<div class="sources"><span class="source-tag"><a href="https://en.wikipedia.org/wiki/2026_Lebanon_war" target="_blank">Wikipedia</a></span></div>
+</div>
+</div>
+
+<div class="strike-card severity-medium" data-severity="medium" data-region="south">
+<div class="card-header" onclick="toggleCard(this)">
+<div class="card-header-left">
+<div class="card-icon" style="background:#0a2000">&#x1F4A5;</div>
+<div><div class="card-title">Sidon - Port City</div><div class="card-sub">Apr 8, 2026 | Weapons storage facility struck in Op Eternal Darkness</div></div>
+</div><span class="badge likely">LIKELY</span></div>
+<div class="card-body">
+<div class="info-grid">
+<div class="info-item"><div class="info-label">Coordinates</div><div class="info-val">33.563N, 35.374E (city area)</div></div>
+<div class="info-item"><div class="info-label">IDF Target</div><div class="info-val">Hezbollah weapons storage</div></div>
+</div>
+<div class="sources"><span class="source-tag"><a href="https://en.wikipedia.org/wiki/April_8,_2026,_Lebanon_attacks" target="_blank">Wikipedia - Apr 8</a></span></div>
+</div>
+</div>
+
+<div class="strike-card severity-medium" data-severity="medium" data-region="south">
+<div class="card-header" onclick="toggleCard(this)">
+<div class="card-header-left">
+<div class="card-icon" style="background:#0a2000">&#x1F4A5;</div>
+<div><div class="card-title">Tyre - Southern City</div><div class="card-sub">Apr 8, 2026 | Struck as part of Op Eternal Darkness</div></div>
+</div><span class="badge likely">LIKELY</span></div>
+<div class="card-body">
+<div class="info-grid">
+<div class="info-item"><div class="info-label">Coordinates</div><div class="info-val">33.273N, 35.196E (city area)</div></div>
+</div>
+<div class="sources"><span class="source-tag">BBC</span><span class="source-tag">Reuters</span></div>
+</div>
+</div>
+
+<div class="region-header"><h3>&#x26F0; BEKAA VALLEY</h3></div>
+
+<div class="strike-card severity-high" data-severity="high" data-region="bekaa">
+<div class="card-header" onclick="toggleCard(this)">
+<div class="card-header-left">
+<div class="card-icon" style="background:#2a1a00">&#x1F4A5;</div>
+<div><div class="card-title">Bekaa Valley - Eastern Lebanon</div><div class="card-sub">Multiple strikes Mar 2 - Apr 8 | Hezbollah weapons/logistics hub</div></div>
+</div><span class="badge conf">CONFIRMED</span></div>
+<div class="card-body">
+<div class="info-grid">
+<div class="info-item"><div class="info-label">Area</div><div class="info-val">Baalbek-Hermel Governorate region</div></div>
+<div class="info-item"><div class="info-label">Targets</div><div class="info-val">Weapons storage, rocket/missile launchers, command centers</div></div>
+</div>
+<div class="damage-list">
+<div class="damage-item"><span class="di-icon">&#x2716;</span>Hawsh Tal Safiyeh (near Baalbek) struck during Apr 7-13 week</div>
+<div class="damage-item"><span class="di-icon">&#x2716;</span>Warehouse containing rocket/missile launchers targeted</div>
+<div class="damage-item"><span class="di-icon">&#x2716;</span>Apr 8: Part of 100-target Op Eternal Darkness barrage</div>
+<div class="damage-item"><span class="di-icon">&#x2716;</span>Lebanon-Syria border crossing forced closed after Israeli warnings</div>
+</div>
+<div class="sources">
+<span class="source-tag"><a href="https://www.longwarjournal.org" target="_blank">Long War Journal</a></span>
+<span class="source-tag">IDF Spokesperson</span>
+<span class="source-tag"><a href="https://www.terrorism-info.org.il" target="_blank">ITIC</a></span>
+</div>
+</div>
+</div>
+
+</div>
+<!-- END STRIKE LOG -->
+<!-- FORCES TAB -->
+<div id="forces" class="tab-content">
+<div class="section-header"><h2>&#x1F396; Order of Battle</h2></div>
+<div class="intel-note">
+<strong>&#x26A0; STATUS NOTE:</strong> As of April 8, 2026. Hezbollah's senior military leadership was heavily degraded during 2024 conflict. All four major geographic unit commanders (Nasr, Aziz, Badr, Radwan) were killed by 2024-25. New commanders appointed but organizational disruption ongoing. Hezbollah maintains ~95,000 total fighters but operational cadre significantly reduced.
+</div>
+<div class="forces-grid">
+<div class="force-card">
+<h3>&#x1F1EE;&#x1F1F1; IDF FORCES - LEBANON THEATER</h3>
+<div class="force-item"><span class="force-icon">&#x1F5E1;</span><strong>36th Division</strong> - Deployed southern Lebanon from ~Mar 16. Armored infantry. Eastern sector ops.</div>
+<div class="force-item"><span class="force-icon">&#x1F5E1;</span><strong>91st Division</strong> - First division to begin ground ops Mar 16. Western advance (Ras al-Naqoura axis). Primary assault force.</div>
+<div class="force-item"><span class="force-icon">&#x1F5E1;</span><strong>98th Division (Paratroopers/Fire Formation)</strong> - Deployed Apr 7 as 5th division. Reserve paratroop unit. Began operations day before Op Eternal Darkness.</div>
+<div class="force-item"><span class="force-icon">&#x1F5E1;</span><strong>146th Division</strong> - Deployed alongside 91st from early stages. Defending northern settlements. Western Lebanon sector.</div>
+<div class="force-item"><span class="force-icon">&#x1F5E1;</span><strong>162nd Division</strong> - Deployed as part of 5-division expansion. Central sector ops.</div>
+<div class="force-item"><span class="force-icon">&#x1F5E1;</span><strong>210th Division</strong> - Positioned east of southern Lebanon / Mount Dov area pre-invasion (ACLED). Eastern corridor.</div>
+<div class="force-item"><span class="force-icon">&#x2708;</span><strong>Israeli Air Force</strong> - 50 jets employed in Op Eternal Darkness alone. F-35s and F-15s primary platforms. Total 1,840+ strikes since Mar 2.</div>
+<div class="force-item"><span class="force-icon">&#x1F4E1;</span><strong>Drone Units</strong> - Quadcopter (x14/week), surveillance drones, armed UAVs. Major role in targeted kills.</div>
+</div>
+<div class="force-card">
+<h3>&#x1F7E2; HEZBOLLAH - FORCES IN LEBANON</h3>
+<div class="force-item"><span class="force-icon">&#x1F6A8;</span><strong>Radwan Force (Special Forces)</strong> - Elite commando unit. Operated in Shebaa Farms and border area. ~100-200 fighters per incursion scenario. Commander Wissam al-Tawil killed 2024. New commander - status unknown.</div>
+<div class="force-item"><span class="force-icon">&#x1F30D;</span><strong>Nasr Unit (Eastern Sector)</strong> - Responsible for Bint Jbeil area eastward. Commander Hassan Salameh eliminated Mar 8-9, 2026. Unit operational but severely degraded after commander loss.</div>
+<div class="force-item"><span class="force-icon">&#x1F30D;</span><strong>Aziz Unit (Western Sector)</strong> - Controls coastal zone to sea. Commander Muhammad Neamah Nasser killed 2024. Operational continuity reduced. Commander Taleb Sami Abdallah also killed 2024.</div>
+<div class="force-item"><span class="force-icon">&#x1F30D;</span><strong>Badr Unit (Central/North of Litani)</strong> - Sector from north of Litani River to Sidon. Commander active as of late 2024 reports. Role: north Litani corridor defense.</div>
+<div class="force-item"><span class="force-icon">&#x1F6A8;</span><strong>Drone Unit 127</strong> - UAV operations unit. Commander killed 2024. Suicide UAV attacks on Israel (Fadi-1, Fadi-2 missiles). Attacked Ramat David Airbase, Meron base, Camp Yitzhak (Mar 2).</div>
+<div class="force-item"><span class="force-icon">&#x1F4E6;</span><strong>Unit 4400 (Weapons Transfer)</strong> - Deputy head killed Apr 8-21 per IDF. Transfers weapons/funds from Iran. Key logistics conduit.</div>
+<div class="force-item"><span class="force-icon">&#x1F4E1;</span><strong>Communications Array</strong> - Senior figure in communications deployment killed Apr 8-21 per IDF.</div>
+<div class="force-item"><span class="force-icon">&#x2696;</span><strong>Total Strength</strong> - ~95,000 total fighters (early 2026). ~400+ KIA since Mar 2 per internal sources. ~1,000 KIA per IDF claims.</div>
+</div>
+</div>
+<div class="section-header"><h2>&#x1F4CB; Key Commander Eliminations</h2></div>
+<div class="strike-card">
+<div class="card-header" onclick="toggleCard(this)">
+<div class="card-header-left">
+<div class="card-icon" style="background:#1a0020">&#x1F3AF;</div>
+<div><div class="card-title">Hassan Salameh - Nasr Unit Commander</div><div class="card-sub">Eliminated Mar 8-9, 2026 | Eastern Lebanon sector</div></div>
+</div><span class="badge conf">CONFIRMED</span></div>
+<div class="card-body">
+<p style="font-size:.8rem;color:#c0cce0">IDF strike overnight Mar 8-9 eliminated the commander of Hezbollah's Nasr Unit, responsible for the eastern sector of southern Lebanon. The Nasr Unit played a crucial role in Hezbollah attacks after Oct 7, 2023 and during the Fall 2024 conflict. Each geographic unit has independent capabilities including combat engineering, rocket ops, logistics, drone and medical. This kill severely degraded Nasr Unit command continuity alongside the already-damaged Aziz Unit.</p>
+<div class="sources"><span class="source-tag"><a href="https://israel-alma.org" target="_blank">Israel Alma Center</a></span><span class="source-tag">IDF Spokesperson</span></div>
+</div>
+</div>
+<div class="strike-card">
+<div class="card-header" onclick="toggleCard(this)">
+<div class="card-header-left">
+<div class="card-icon" style="background:#1a0020">&#x1F3AF;</div>
+<div><div class="card-title">5x Senior IRGC Quds Force Commanders</div><div class="card-sub">Eliminated Mar 8, 2026 | Ramada Hotel, Beirut</div></div>
+</div><span class="badge conf">CONFIRMED</span></div>
+<div class="card-body">
+<p style="font-size:.8rem;color:#c0cce0">Five senior commanders of Iran's Quds Force Lebanon Corps killed in precision strike on Ramada Hotel, central Beirut. Commanders reportedly planning terror attacks against Israel. Represents major disruption to Iran-Hezbollah command coordination in Lebanon theater.</p>
+<div class="sources"><span class="source-tag">IDF Spokesperson</span><span class="source-tag">Israeli media</span></div>
+</div>
+</div>
+</div>
+<!-- MAP TAB -->
+<div id="map" class="tab-content">
+<div class="section-header"><h2>&#x1F5FA; Satellite Imagery & Maps</h2></div>
+<div class="intel-note"><strong>&#x1F4CD; GEOLOCATION NOTE:</strong> Live satellite sources below. GeoConfirmed tracks geolocated strike locations from Lebanon conflict footage. Soar Atlas provides before/after satellite comparison. Use the iframe links to view real-time updates from these platforms.</div>
+<div class="geoconfirmed-embed">
+<p style="font-size:.8rem;color:#8899bb;margin-bottom:10px">GeoConfirmed - Israel/Gaza/Lebanon Interactive Map</p>
+<p style="margin-bottom:12px"><a href="https://geoconfirmed.org/israel" target="_blank" style="font-size:1rem">&#x1F517; Open GeoConfirmed Lebanon Map</a></p>
+<p style="font-size:.72rem;color:#8899bb">Geolocated strike footage | Crowdsourced OSINT | Cross-referenced video/imagery</p>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+<div class="geoconfirmed-embed">
+<p style="font-size:.75rem;color:#8899bb;margin-bottom:8px">Soar Atlas - Lebanon Conflict Satellite</p>
+<a href="https://soaratlas.com/discover?basemap=Google+Satellite&bundle=lebanon+conflict" target="_blank" style="color:#60a5fa;font-size:.85rem">&#x1F6F0; Open Soar Atlas Lebanon</a>
+</div>
+<div class="geoconfirmed-embed">
+<p style="font-size:.75rem;color:#8899bb;margin-bottom:8px">ISW Daily Maps - Lebanon Theater</p>
+<a href="https://understandingwar.org" target="_blank" style="color:#60a5fa;font-size:.85rem">&#x1F5FA; Open ISW Maps</a>
+</div>
+<div class="geoconfirmed-embed">
+<p style="font-size:.75rem;color:#8899bb;margin-bottom:8px">ACLED Conflict Data</p>
+<a href="https://acleddata.com" target="_blank" style="color:#60a5fa;font-size:.85rem">&#x1F4CA; ACLED Lebanon Data</a>
+</div>
+<div class="geoconfirmed-embed">
+<p style="font-size:.75rem;color:#8899bb;margin-bottom:8px">Mizar Vision AI Satellite</p>
+<a href="https://mizar.vision" target="_blank" style="color:#60a5fa;font-size:.85rem">&#x1F6F0; Mizar Vision</a>
+</div>
+</div>
+<div class="section-header"><h2>&#x1F4CD; Geolocated Strike Points (Priority)</h2></div>
+<div class="strike-card">
+<div class="card-header" onclick="toggleCard(this)">
+<div class="card-header-left">
+<div class="card-icon" style="background:#1a0a2e">&#x1F4CD;</div>
+<div><div class="card-title">Corniche al-Mazraa Intersection</div><div class="card-sub">Confirmed geolocation | Central Beirut | Apr 8, 2026</div></div>
+</div><span class="badge conf">GEO-CONFIRMED</span></div>
+<div class="card-body">
+<div class="info-grid">
+<div class="info-item"><div class="info-label">Coordinates</div><div class="info-val">33.8753N, 35.5011E</div></div>
+<div class="info-item"><div class="info-label">Method</div><div class="info-val">AP on-scene + surveillance camera footage cross-reference</div></div>
+</div>
+<a class="sat-link" href="https://www.google.com/maps/@33.8753,35.5011,16z/data=!3m1!1e3" target="_blank">&#x1F30F; Google Maps Satellite</a>
+<a class="sat-link" href="https://geoconfirmed.org/israel" target="_blank">&#x1F6F0; GeoConfirmed</a>
+</div>
+</div>
+<div class="strike-card">
+<div class="card-header" onclick="toggleCard(this)">
+<div class="card-header-left">
+<div class="card-icon" style="background:#1a0a2e">&#x1F4CD;</div>
+<div><div class="card-title">Jnah / Near Rafik Hariri Hospital</div><div class="card-sub">Confirmed geolocation | Beirut | Apr 5, 2026</div></div>
+</div><span class="badge conf">GEO-CONFIRMED</span></div>
+<div class="card-body">
+<div class="info-grid">
+<div class="info-item"><div class="info-label">Coordinates</div><div class="info-val">33.8540N, 35.4814E (approx)</div></div>
+<div class="info-item"><div class="info-label">Method</div><div class="info-val">MSF ground report + Lebanese Health Ministry + NNA</div></div>
+</div>
+<a class="sat-link" href="https://www.google.com/maps/@33.8540,35.4814,17z/data=!3m1!1e3" target="_blank">&#x1F30F; Google Maps Satellite</a>
+</div>
+</div>
+</div>
+<!-- SOCIAL TAB -->
+<div id="social" class="tab-content">
+<div class="section-header"><h2>&#x1F4F1; X (Twitter) / Telegram Sources</h2></div>
+<div class="intel-note"><strong>&#x1F4E1; METHODOLOGY:</strong> Social media intelligence collected from verified conflict journalists, IDF/Hezbollah channels, and geolocated footage. Cross-referenced against wire reporting. Treat all non-confirmed items as claimed until independently verified.</div>
+<div class="strike-card">
+<div class="card-header" onclick="toggleCard(this)">
+<div class="card-header-left">
+<div class="card-icon" style="background:#001433">&#x1D54F;</div>
+<div><div class="card-title">Key X/Twitter Accounts to Monitor</div><div class="card-sub">Real-time Lebanon conflict coverage</div></div>
+</div></div>
+<div class="card-body">
+<div class="damage-list">
+<div class="damage-item"><span class="di-icon">&#x1F517;</span><a href="https://twitter.com/IDF" target="_blank" style="color:#60a5fa">@IDF</a> - Official IDF strike announcements and unit deployments</div>
+<div class="damage-item"><span class="di-icon">&#x1F517;</span><a href="https://twitter.com/AlArabiya_Eng" target="_blank" style="color:#60a5fa">@AlArabiya_Eng</a> - Arabic language wire with Lebanon field reports</div>
+<div class="damage-item"><span class="di-icon">&#x1F517;</span><a href="https://twitter.com/arabnews" target="_blank" style="color:#60a5fa">@arabnews</a> - Regional Arabic press</div>
+<div class="damage-item"><span class="di-icon">&#x1F517;</span><a href="https://twitter.com/BarzanSadiq" target="_blank" style="color:#60a5fa">@BarzanSadiq</a> - Regional conflict correspondent</div>
+<div class="damage-item"><span class="di-icon">&#x1F517;</span>@LebaneseForces / NNA Lebanon - Official Lebanon state news agency</div>
+<div class="damage-item"><span class="di-icon">&#x1F517;</span><a href="https://twitter.com/criticalthreats" target="_blank" style="color:#60a5fa">@CriticalThreats (AEI/ISW)</a> - Analytical thread tracking daily ops</div>
+</div>
+</div>
+</div>
+<div class="strike-card">
+<div class="card-header" onclick="toggleCard(this)">
+<div class="card-header-left">
+<div class="card-icon" style="background:#00152a">&#x1F4AC;</div>
+<div><div class="card-title">Telegram Channels - Lebanon War</div><div class="card-sub">Primary source reporting and raw footage</div></div>
+</div></div>
+<div class="card-body">
+<div class="damage-list">
+<div class="damage-item"><span class="di-icon">&#x1F517;</span>NNA Lebanon Official - Lebanese state news agency Telegram</div>
+<div class="damage-item"><span class="di-icon">&#x1F517;</span>Hezbollah Media Relations (Al-Manar) - Claimed strikes on Israel, unit communiques</div>
+<div class="damage-item"><span class="di-icon">&#x1F517;</span>IDF Arabic Telegram (@idf_arabic) - Arabic-language IDF announcements targeting Lebanese audience</div>
+<div class="damage-item"><span class="di-icon">&#x1F517;</span>قناة المنار / Al Manar Channel - Hezbollah official media</div>
+<div class="damage-item"><span class="di-icon">&#x26A0;</span><strong>NOTE:</strong> Hezbollah's Al-Manar TV headquarters in Dahiyeh was struck Mar 3, 2026 - channel output degraded</div>
+</div>
+</div>
+</div>
+<div class="strike-card">
+<div class="card-header" onclick="toggleCard(this)">
+<div class="card-header-left">
+<div class="card-icon" style="background:#001a10">&#x1F4F9;</div>
+<div><div class="card-title">Apr 8 - Social Media Strike Documentation</div><div class="card-sub">Op Eternal Darkness verified footage</div></div>
+</div><span class="badge conf">CONFIRMED</span></div>
+<div class="card-body">
+<div class="damage-list">
+<div class="damage-item"><span class="di-icon">&#x25B6;</span>Surveillance camera footage confirmed strike at Corniche al-Mazraa intersection (Instagram verified)</div>
+<div class="damage-item"><span class="di-icon">&#x25B6;</span>AP video team on scene - confirmed charred bodies, destroyed vehicles</div>
+<div class="damage-item"><span class="di-icon">&#x25B6;</span>Thick black smoke over multiple Beirut districts visible in aerial footage</div>
+<div class="damage-item"><span class="di-icon">&#x25B6;</span>Roya News (Jordan) English broadcast confirmed Operation Eternal Darkness branding with 50 jets/160 bombs detail</div>
+<div class="damage-item"><span class="di-icon">&#x25B6;</span>IDF published video of strike operations during Op Eternal Darkness period</div>
+</div>
+<div class="sources">
+<span class="source-tag"><a href="https://www.instagram.com/reel/DW4JlvSDhpI/" target="_blank">Instagram - Roya News Reel</a></span>
+<span class="source-tag"><a href="https://www.instagram.com/reel/DW4drAPDhzG/" target="_blank">Instagram - Corniche al-Mazraa footage</a></span>
+</div>
+</div>
+</div>
+</div>
+<!-- INTEL TAB -->
+<div id="intel" class="tab-content">
+<div class="section-header"><h2>&#x1F9E0; Analyst Intel Notes</h2></div>
+<div class="intel-note"><strong>Apr 8, 2026:</strong> Op Eternal Darkness timing is politically significant. Israel launched its biggest Lebanon strike HOURS after US-Iran ceasefire. This appears deliberate - Israel demonstrated it will escalate against Hezbollah regardless of Iran diplomatic developments. Pakistan (ceasefire mediator) claimed the deal covered Lebanon; Netanyahu explicitly rejected this. The 98th Division deployment the previous day (Apr 7) and 5-division buildup over 3 weeks suggests this strike was pre-planned and the ceasefire timing was opportunistic, not causal.</div>
+<div class="intel-note"><strong>Hezbollah Command Structure Assessment:</strong> All four major geographic unit commanders were eliminated in 2024. The Nasr Unit commander Hassan Salameh was eliminated Mar 8-9, 2026 in this new conflict. Unit 4400 deputy head killed Apr 8-21. The communications array commander killed Apr 8-21. Pattern suggests IDF is running a systematic decapitation campaign targeting Hezbollah's reconstituted leadership. However, Hezbollah maintains ~95,000 fighters and is actively attempting to rebuild. Two operatives captured alive from Bekaa Valley (Mar 24) confirms some mobility across sectors.</div>
+<div class="intel-note"><strong>IDF Ground Strategy Analysis:</strong> Five divisions south of Litani is unprecedented in scope. The 3-corridor advance pattern (Western/Middle/Eastern) mirrors earlier 2024 ops but with far greater force. Demolition of border settlements and Litani bridges signals Israel intends semi-permanent occupation. The IDF's destruction of Islamic Health Committee infrastructure (Naqoura) suggests targeting dual-use Hezbollah administrative capacity. Yedioth Ahronoth report that IDF plans post-Iran-war Lebanon ops confirms Lebanon is a standalone objective.</div>
+<div class="intel-note"><strong>Civilian Impact / IHL Concerns:</strong> Multiple strikes near or at civilian infrastructure: Jnah strike 100m from Rafik Hariri Hospital (Apr 5), white phosphorus on Yohmor (Mar 3), central Beirut strikes without warning (Apr 8). Beirut municipality official stated there was "nothing military" at Corniche al-Mazraa strike zone. Lebanon's 1.2M+ displaced represents one of the fastest displacement crises globally per Al Jazeera/UNHCR. 126 children among 1,400+ killed as of Apr 7.</div>
+<div class="intel-note"><strong>Confidence Framework:</strong> CONFIRMED = Multiple independent sources + physical evidence. LIKELY = IDF claims + partial corroboration. CLAIMED = Single source (IDF or Hezbollah). UNCONFIRMED = Social media only, no corroboration. GEO-CONFIRMED = Coordinates derived from geolocated footage/imagery cross-reference.</div>
+<div class="intel-note"><strong>&#x1F50D; Key Questions for Further Research:</strong> (1) What targets beyond 5 named neighborhoods were struck in central Beirut on Apr 8? (2) Did any IDF strikes hit UNIFIL positions? (3) What is Hezbollah's current rocket/missile remaining inventory after 1,800+ launches? (4) Are Hezbollah ground forces conducting anti-armor ops vs IDF divisions or falling back? (5) Which IDF bases within Lebanon have been established for long-term use?</div>
+</div>
+</div><!-- END CONTAINER -->
+<script>
+function showTab(id) {
+document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+event.target.classList.add('active');
+}
+function toggleCard(header) {
+const body = header.nextElementSibling;
+body.classList.toggle('open');
+}
+function filterStrikes(type) {
+document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+event.target.classList.add('active');
+document.querySelectorAll('.strike-card[data-severity]').forEach(card => {
+if (type === 'all') {
+card.style.display = '';
+} else if (['critical','high','medium','low'].includes(type)) {
+card.style.display = card.dataset.severity === type ? '' : 'none';
+} else {
+card.style.display = card.dataset.region === type ? '' : 'none';
+}
+});
+}
+document.addEventListener('DOMContentLoaded', function(){
+const cards = document.querySelectorAll('.strike-card');
+cards.forEach(card => {
+const header = card.querySelector('.card-header');
+if (header) header.setAttribute('title', 'Click to expand');
+});
+});
+</script>
+</body>
+</html>
